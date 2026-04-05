@@ -1,0 +1,107 @@
+Create a high-converting, modern, and visually appealing sales landing page for a Brazilian product called "Progressiva Liso Mágico".
+
+IMPORTANT:
+- The entire page content MUST be in Brazilian Portuguese.
+- The design should be clean, premium, feminine, and focused on beauty/cosmetics niche.
+- Use strong copywriting techniques (AIDA, urgency, scarcity, social proof).
+- The biggest selling point MUST be emphasized everywhere: "PAGAMENTO SOMENTE NA ENTREGA" (Cash on Delivery).
+- Highlight this benefit in the header, buttons, banners, and throughout the page.
+
+PAGE STRUCTURE:
+
+1. HEADER (VERY IMPORTANT):
+- Big bold headline:
+  "🔥 PROGRESSIVA LISO MÁGICO – CABELO LISO PERFEITO SEM SAIR DE CASA"
+- Subheadline:
+  "Pague apenas quando receber! Sem risco, sem cartão!"
+- Add a strong visual banner
+- Add a highlighted badge:
+  "🚚 PAGAMENTO NA ENTREGA"
+
+2. HERO SECTION:
+- Emotional and benefit-driven copy:
+  - Elimine o frizz
+  - Alise sem danificar
+  - Resultado de salão em casa
+- Add CTA buttons:
+  - "COMPRAR 1 UNIDADE"
+  - "COMPRAR 2 UNIDADES (DESCONTO)"
+
+Buttons MUST redirect to:
+1 unidade:
+https://entrega.logzz.com.br/pay/cksow-1-unidade
+
+2 unidades:
+https://entrega.logzz.com.br/pay/kaqbv-2-unidade
+
+3. PRODUCT BENEFITS:
+- Use icons or visual blocks
+- Examples:
+  - 💁‍♀️ Liso instantâneo
+  - 💧 Hidratação profunda
+  - 🌿 Sem formol agressivo
+  - ✨ Brilho intenso
+
+4. BEFORE AND AFTER SECTION:
+- Create a section for "ANTES E DEPOIS"
+- Use placeholders for images and instruct:
+  "Use the images provided by the user here"
+- Display comparison style images
+
+5. TESTIMONIALS:
+- Add 3–5 fake realistic Brazilian testimonials
+- Include names and photos (use placeholders)
+- Focus on transformation and trust
+- Reinforce "paguei só quando chegou"
+
+6. HOW IT WORKS:
+- Step-by-step:
+  1. Aplique
+  2. Aguarde
+  3. Enxágue
+  4. Resultado incrível
+
+7. OFFER SECTION (VERY AGGRESSIVE):
+- Highlight urgency:
+  - "OFERTA LIMITADA"
+  - "ESTOQUE ACABANDO"
+- Reinforce:
+  "VOCÊ SÓ PAGA QUANDO RECEBER"
+
+8. PRICING:
+- 1 unidade (preço normal)
+- 2 unidades (desconto)
+- Emphasize savings
+- Add CTA buttons again with links
+
+9. GUARANTEE:
+- "Garantia de satisfação"
+- "Você só paga quando receber, risco ZERO"
+
+10. FINAL CTA:
+- Strong emotional close:
+  "Transforme seu cabelo hoje mesmo!"
+- Buttons again
+
+DESIGN REQUIREMENTS:
+- Use modern CSS (gradients, shadows, animations)
+- Add subtle animations (fade-in, hover effects)
+- Create urgency elements (countdown timer optional)
+- Mobile responsive design
+- Sticky buy button on mobile
+
+SPECIAL EFFECTS:
+- Add a pulsing effect on CTA buttons
+- Add highlight animation on "PAGAMENTO NA ENTREGA"
+- Add scroll animations
+
+IMAGES:
+- Clearly mark sections where user images must be inserted:
+  - Before/After
+  - Testimonials
+  - Product images
+
+GOAL:
+Create a highly persuasive, aggressive sales page designed to maximize conversions and make users feel safe due to cash on delivery.
+
+The page must feel premium, trustworthy, and emotionally compelling.
