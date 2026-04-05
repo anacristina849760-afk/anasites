@@ -307,10 +307,9 @@ export default function Home() {
                 <p className="text-muted-foreground mb-6">Para testar e se apaixonar</p>
                 
                 <div className="mb-6">
-                  <span className="text-muted-foreground line-through text-lg block">De R$ 97,90</span>
                   <div className="flex justify-center items-baseline gap-1 text-secondary">
                     <span className="text-xl font-bold">Por</span>
-                    <span className="text-5xl font-extrabold tracking-tighter">R$ 59,90</span>
+                    <span className="text-5xl font-extrabold tracking-tighter">R$ 197,00</span>
                   </div>
                 </div>
 
@@ -340,15 +339,14 @@ export default function Home() {
                 <p className="text-muted-foreground mb-6">Tratamento completo e duradouro</p>
                 
                 <div className="mb-6">
-                  <span className="text-muted-foreground line-through text-lg block">De R$ 195,80</span>
                   <div className="flex justify-center items-baseline gap-1 text-primary">
                     <span className="text-xl font-bold text-secondary">Por</span>
-                    <span className="text-6xl font-extrabold tracking-tighter">R$ 99,90</span>
+                    <span className="text-6xl font-extrabold tracking-tighter">R$ 297,00</span>
                   </div>
                 </div>
 
                 <div className="bg-green-100 text-green-800 font-bold px-4 py-2 rounded-lg mb-6 inline-block">
-                  ECONOMIZE R$ 95,90
+                  ECONOMIZE R$ 97,00
                 </div>
 
                 <a
