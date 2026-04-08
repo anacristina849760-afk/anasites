@@ -1,0 +1,112 @@
+The Netlify deploy errored, with the following guidance provided:
+
+Diagnosis
+
+- Relevant log lines: the Vite config failed to load ([line 69](#L69)) and the build stopped because an environment variable named PORT was missing ([line 71](#L71)). The stack trace shows the error originates while Vite is loading your config file ([lines 72–79](#L72-L79)).
+- Error type and cause: your vite.config (or a module it imports) requires process.env.PORT and throws when it’s not present. That causes Vite to fail to load the config and the build to exit with code 1.
+
+Solution
+
+Two ways to fix—pick one or do both:
+
+1) Quick fix: set PORT in Netlify environment variables
+- In the Netlify UI for your site: Site settings → Build & deploy → Environment → Environment variables (or Build & deploy → Environment variables).
+- Add a variable named PORT with a numeric value (for example 5173 or 3000).
+- Redeploy.
+
+This ensures the build process has PORT available and will avoid the error.
+
+2) Robust fix (recommended): make vite.config.ts tolerant when PORT is missing
+- Edit artifacts/liso-magico/vite.config.ts in your repo to not throw if PORT is absent during a production build. For example, default the port or only require PORT for local development:
+
+```ts
+// artifacts/liso-magico/vite.config.ts
+import { defineConfig } from 'vite';
+
+const defaultPort = 5173;
+const port = process.env.PORT ? Number(process.env.PORT) : defaultPort;
+
+// Only enforce PORT in local development, if you really need that:
+if (process.env.NODE_ENV === 'development' && !process.env.PORT) {
+  // Optionally warn instead of throwing:
+  console.warn('PORT not set; using default', defaultPort);
+}
+
+export default defineConfig({
+  server: { port },
+  // other config...
+});
+```
+
+- Commit and push the change and redeploy on Netlify.
+
+Notes and checks
+- If you choose to set an env var in Netlify, verify the variable is set in the site’s Environment variables before redeploying.
+- If you edit the config, test the build locally (pnpm --filter @workspace/liso-magico... run build) to confirm the error is resolved.
+- For reference, your vite config is here: https://github.com/anacristina849760-afk/anasites/blob/main/artifacts/liso-magico/vite.config.ts
+
+If you want, paste the relevant part of your vite.config.ts and I’ll suggest the exact patch to apply.
+
+The relevant error logs are:
+
+Line 0: build-image version: 37c27078fd36bc14c3fa8836175bd77aa6640872 (noble-new-builds)
+Line 1: buildbot version: ee2c327a2718c921510fd736205acbb9fe49aa61
+Line 2: Fetching cached dependencies
+Line 3: Failed to fetch cache, continuing with build
+Line 4: Starting to prepare the repo for build
+Line 5: No cached dependencies found. Cloning fresh repo
+Line 6: git clone --filter=blob:none https://github.com/anacristina849760-afk/anasites
+Line 7: Preparing Git Reference refs/heads/main
+Line 8: Installing dependencies
+Line 9: mise [36m~/.config/mise/config.toml[0m tools: [34mpython[0m@3.14.3
+Line 10: mise [36m~/.config/mise/config.toml[0m tools: [34mruby[0m@3.4.8
+Line 11: mise [36m~/.config/mise/config.toml[0m tools: [34mgo[0m@1.26.1
+Line 12: v22.22.2 is already installed.
+Line 13: Now using node v22.22.2 (npm v10.9.7)
+Line 58: [36m[1m​[22m[39m
+Line 59: [36m[1m❯ Context[22m[39m
+Line 60:   production
+Line 61: [96m[1m​[22m[39m
+Line 62: [96m[1mBuild command from Netlify app                                [22m[39m
+Line 63: [96m[1m────────────────────────────────────────────────────────────────[22m[39m
+Line 64: ​
+Line 65: [36m$ pnpm --filter @workspace/liso-magico... run build[39m
+Line 66: Scope: 2 of 9 workspace projects
+Line 67: [36martifacts/liso-magico[39m [96mbuild[39m$ vite build --config vite.config.ts
+Line 68: Failed during stage 'building site': Build script returned non-zero exit code: 2
+Line 69: [36martifacts/liso-magico[39m [96mbuild[39m: [90m[31mfailed to load config from /opt/build/repo/artifacts/liso-magico/vite
+Line 70: [36martifacts/liso-magico[39m [96mbuild[39m: [90m[31merror during build:[39m
+Line 71: [36martifacts/liso-magico[39m [96mbuild[39m: [90mError: PORT environment variable is required but was not provided.[39m
+Line 72: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at file:///opt/build/repo/artifacts/liso-magico/node_modules/.vite-tem
+Line 73: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+Line 74: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/lo
+Line 75: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at async loadConfigFromBundledFile (file:///opt/build/repo/node_module
+Line 76: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at async bundleAndLoadConfigFile (file:///opt/build/repo/node_modules/
+Line 77: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at async loadConfigFromFile (file:///opt/build/repo/node_modules/.pnpm
+Line 78: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at async resolveConfig (file:///opt/build/repo/node_modules/.pnpm/vite
+Line 79: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at async createBuilder (file:///opt/build/repo/node_modules/.pnpm/vite
+Line 80: [36martifacts/liso-magico[39m [96mbuild[39m: [90m    at async CAC.<anonymous> (file:///opt/build/repo/node_modules/.pnpm/vi
+Line 81: [36martifacts/liso-magico[39m [96mbuild[39m: Failed
+Line 82: /opt/build/repo/artifacts/liso-magico:
+Line 83: [41m[30m ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL [39m[49m [31m@workspace/liso-magico@0.0.0 build: `vite build --config vite.confi
+Line 84: [31mExit status 1[39m
+Line 85: [91m[1m​[22m[39m
+Line 86: [91m[1m"build.command" failed                                        [22m[39m
+Line 87: [91m[1m────────────────────────────────────────────────────────────────[22m[39m
+Line 88: ​
+Line 89:   [31m[1mError message[22m[39m
+Line 90:   Command failed with exit code 1: pnpm --filter @workspace/liso-magico... run build
+Line 91: ​
+Line 92:   [31m[1mError location[22m[39m
+Line 93:   In Build command from Netlify app:
+Line 94:   pnpm --filter @workspace/liso-magico... run build
+Line 95: ​
+Line 96:   [31m[1mResolved config[22m[39m
+Line 97:   build:
+Line 98:     command: pnpm --filter @workspace/liso-magico... run build
+Line 99:     commandOrigin: ui
+Line 100:     publish: /opt/build/repo/artifacts/liso-magico/dist
+Line 101:     publishOrigin: ui
+Line 102: Build failed due to a user error: Build script returned non-zero exit code: 2
+Line 103: Failing build: Failed to build site
+Line 104: Finished processing build request in 14.875s
